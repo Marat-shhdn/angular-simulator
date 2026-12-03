@@ -1,10 +1,19 @@
 import { Component } from '@angular/core';
+import { inject } from '@angular/core';
 import './traning';
 import './collection';
+
 import { Colors } from '../enums/color';
 import { OFFERS } from '../interfaces/IOffer';
 import { LOCATIONS } from '../interfaces/ILocation';
 import { MEMBERS } from '../interfaces/IMember';
+import { ROUTES } from '../interfaces/IRoute';
+import { ARTICLES } from '../interfaces/IArticle';
+
+import { TypeMessages } from '../enums/type-message.enum';
+import { MessagesService } from '../messages.service';
+import { LocalStorageService } from '../local-storage.service';
+
 import { NgModel } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -12,7 +21,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { timer } from 'rxjs';
 
 const today = new Date();
@@ -29,12 +38,18 @@ const year = today.getFullYear();
     MatDatepickerModule,
     MatNativeDateModule,
     ReactiveFormsModule,
+    NgTemplateOutlet,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
   providers: [DatePipe],
 })
 export class AppComponent {
+  public readonly messagesService = inject(MessagesService);
+  private localStorageService = inject(LocalStorageService);
+
+  protected readonly TypeMessages = TypeMessages;
+
   readonly minDate = new Date();
   readonly campaignOne = new FormGroup({
     start: new FormControl<Date | null>(null),
@@ -45,6 +60,7 @@ export class AppComponent {
   companyName: string = 'румтибет';
   status: string = 'loading';
   selectedOfferId!: number;
+  selectedArticleId!: number;
   formLocation: string = '';
   formMember: string = '';
   clicker: number = 0;
@@ -53,17 +69,21 @@ export class AppComponent {
   timer: any = null;
   liveInput!: string;
   waitingTime: boolean = true;
+
   offers = OFFERS;
   locations = LOCATIONS;
   members = MEMBERS;
+  routes = ROUTES;
+  articles = ARTICLES;
 
   constructor(private datePipe: DatePipe) {
     this.storagedDateLastVisit();
     this.getCountVisits();
+    this.isThousandVisit();
     console.log(this.formLocation);
     setTimeout(() => {
       this.waitingTime = false;
-    }, 5000);
+    }, 1000);
   }
 
   isPrimaryColor(color: Colors): boolean {
@@ -77,24 +97,32 @@ export class AppComponent {
 
   storagedDateLastVisit(): void {
     const lastTimeVisit: string = new Date().toISOString();
-    localStorage.setItem(`lastTimeVisit`, lastTimeVisit);
+    this.localStorageService.setLocalStorage(`lastTimeVisit`, lastTimeVisit);
   }
 
   getCountVisits(): void {
     // Читаем прошлые входы из памяти. Если их нет (первый раз), берем '0'
-    const savedCount: string = localStorage.getItem('countOfEntrances') || '0';
+    const savedCount: string = this.localStorageService.getLocalStorage('countOfEntrances') || '0';
     // Переводим строку в число для математики
     let countEntrances: number = parseInt(savedCount, 10);
     // Прибавляем новый вход
     countEntrances = countEntrances + 1;
     // Сохраняем обратно в localStorage, через метод .toString()
-    localStorage.setItem('countOfEntrances', countEntrances.toString());
+    this.localStorageService.setLocalStorage('countOfEntrances', countEntrances.toString());
   }
 
-  selectOffer(offerId: number): void {
+  isThousandVisit(): void {
+    const countVisit: number = this.localStorageService.getLocalStorage('countOfEntrances') || 0;
+    if (countVisit > 1000) this.localStorageService.deleteItemLocalStorage('countOfEntrances');
+  }
+
+  selectedOffer(offerId: number): void {
     this.selectedOfferId = offerId;
   }
 
+  selectedArticle(articleId: number): void {
+    this.selectedArticleId = articleId;
+  }
   changeString(): void {
     if (!this.timer) {
       this.nameButton = 'Показать кликер';
