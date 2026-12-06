@@ -338,60 +338,6 @@
   opacity: 0.8; /* Кнопка становится полупрозрачной */
 }
 
-.gap-8 {
-  gap: 8px;
-}
-
-.gap-24 {
-  gap: 24px;
-}
-
-.gap-120 {
-  gap: 120px;
-}
-
-.flex-column {
-  display: flex;
-  flex-direction: column;
-}
-
-.flex-row {
-  display: flex;
-  flex-direction: row;
-}
-
-.justify-content-center {
-  justify-content: center;
-}
-
-.align-items-end {
-  align-items: end;
-}
-
-.align-items-center {
-  align-items: center;
-}
-
-.align-items-flex-start {
-  align-items: flex-start;
-}
-
-.justify-content-end {
-  justify-content: end;
-}
-
-.position-relative {
-  position: relative;
-}
-
-.justify-content-space-between {
-  justify-content: space-between;
-}
-
-.justify-content-center {
-  justify-content: center;
-}
-
 .aboutAdventure {
   width: 100%;
   height: 726px;
@@ -488,9 +434,12 @@
       }
 
       .active-offer {
-        border: 2px solid #000;
-        background-color: #22f28a;
-        color: #f22222;
+        background-color: #ebebeb;
+        // мягкая тень вокруг карточки (сдвиг по вертикали 8 пикселей, размытие 20 пикселей, темно-бирюзовый/зеленоватый полупрозрачный цвет).
+        //Это создает эффект, будто карточка «приподнялась» над страницей.
+        box-shadow: 0 8px 20px rgba(26, 62, 62, 0.12);
+        // — карточка физически сдвигается на 3 пикселя вверх по вертикали (Y), усиливая ощущение объема и интерактивности.
+        transform: translateY(-3px);
       }
       .itemOffer {
         width: 100%;
@@ -541,6 +490,11 @@
     .imagesOffer {
       width: 510px;
       height: 510px;
+
+      img:hover {
+        transform: scale(1.03);
+        box-shadow: 0 12px 24px rgba(26, 62, 62, 0.22);
+      }
     }
   }
 }
@@ -578,6 +532,11 @@
 
     .imageRout {
       position: relative;
+
+      img:hover {
+        transform: scale(1.03);
+        box-shadow: 0 12px 24px rgba(26, 62, 62, 0.22);
+      }
     }
 
     .starRatingRout {
