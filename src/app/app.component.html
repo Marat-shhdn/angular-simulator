@@ -50,7 +50,12 @@
             class="adventure-form flex-row gap-24 justify-content-space-between align-items-flex-start"
           >
             <div class="form-group gap-8 flex-column">
-              <select class="form-item select" name="locations-list" [(ngModel)]="formLocation">
+              <select
+                id="form-list-location"
+                class="form-item select"
+                name="locations-list"
+                [(ngModel)]="formLocation"
+              >
                 <option value="" disabled selected>Локация тура</option>
                 @for (location of locations; track location.id) {
                   <option [value]="location.name">{{ location.meaning }}</option>
@@ -180,7 +185,7 @@
           [class.active-offer]="offer.id === selectedOfferId"
           (mouseenter)="selectedOffer(offer.id)"
         >
-          <img [src]="offer.img" />
+          <img [src]="'/images/' + offer.img + '.svg'" />
           <div class="offerItemDescription">
             <p>{{ offer.title }}</p>
             <p>{{ offer.description }}</p>
@@ -219,7 +224,7 @@
     <div class="routesContainer">
       @for (rout of routes; track rout.id) {
         <div class="imageRout">
-          <img [src]="rout.img" width="380" height="500" />
+          <img [src]="'/images/' + rout.img + '.png'" width="380" height="500" />
           <div class="starRatingRout">
             <img src="/images/star-icon.svg" width="24" height="24" />
             <span>{{ rout.starRating }}</span>
@@ -228,7 +233,7 @@
             <p>{{ rout.title }}</p>
             <p>{{ rout.description }}</p>
           </div>
-          <div class="priceRout">{{ rout.price }}</div>
+          <div class="priceRout">{{ rout.price }} &#x24;</div>
         </div>
       }
     </div>
@@ -255,7 +260,7 @@
     <div class="blogContainer">
       @for (article of articles; track article.id) {
         <div class="blogArticles">
-          <img [src]="article.img" width="230" height="280" />
+          <img [src]="'/images/' + article.img + '.png'" width="230" height="280" />
           <div class="infoArticle">
             <div class="contentArticle">
               <div

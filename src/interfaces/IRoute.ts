@@ -10,26 +10,26 @@ interface IRoute {
 export const ROUTES: IRoute[] = [
   {
     id: 1,
-    img: '/images/mountain-lake-routes.png',
+    img: 'mountain-lake-routes',
     title: 'Озеро возле гор',
     description: 'романтическое приключение',
-    price: '480 $',
+    price: '480 ',
     starRating: '4.9',
   },
   {
     id: 2,
-    img: '/images/night-mountains-routes.png',
+    img: 'night-mountains-routes',
     title: 'Ночь в горах',
     description: 'в компании друзей',
-    price: '500 $',
+    price: '500 ',
     starRating: '4.5',
   },
   {
     id: 3,
-    img: '/images/mountain-warm-up-routes.png',
+    img: 'mountain-warm-up-routes',
     title: 'Растяжка в горах',
     description: 'для тех, кто забоится о себе',
-    price: '230 $',
+    price: '230 ',
     starRating: '5.0',
   },
 ];

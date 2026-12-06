@@ -97,23 +97,19 @@ export class AppComponent {
 
   storagedDateLastVisit(): void {
     const lastTimeVisit: string = new Date().toISOString();
-    this.localStorageService.setLocalStorage(`lastTimeVisit`, lastTimeVisit);
+    this.localStorageService.setStor(`lastTimeVisit`, lastTimeVisit);
   }
 
   getCountVisits(): void {
     // Читаем прошлые входы из памяти. Если их нет (первый раз), берем '0'
-    const savedCount: string = this.localStorageService.getLocalStorage('countOfEntrances') || '0';
-    // Переводим строку в число для математики
-    let countEntrances: number = parseInt(savedCount, 10);
-    // Прибавляем новый вход
-    countEntrances = countEntrances + 1;
-    // Сохраняем обратно в localStorage, через метод .toString()
-    this.localStorageService.setLocalStorage('countOfEntrances', countEntrances.toString());
+    const savedCount: number = this.localStorageService.getStor<number>('countOfEntrances') || 0;
+    const currentCount: number = isNaN(savedCount) ? 0 : savedCount; // Прибавляем новый вход
+    this.localStorageService.setStor('countOfEntrances', currentCount + 1);
   }
 
   isThousandVisit(): void {
-    const countVisit: number = this.localStorageService.getLocalStorage('countOfEntrances') || 0;
-    if (countVisit > 1000) this.localStorageService.deleteItemLocalStorage('countOfEntrances');
+    const countVisit: number = this.localStorageService.getStor('countOfEntrances') || 0;
+    if (countVisit > 1000) this.localStorageService.deltemStor('countOfEntrances');
   }
 
   selectedOffer(offerId: number): void {
