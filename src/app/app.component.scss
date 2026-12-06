@@ -70,7 +70,6 @@
     height: 44px;
     color: var(--active-color);
     font-weight: 600;
-    font-style: SemiBold;
     font-size: 16px;
     line-height: 20px;
     letter-spacing: 1.2%;
@@ -183,15 +182,7 @@
     padding-right: 8px;
   }
 }
-.flex-column {
-  display: flex;
-  flex-direction: column;
-}
 
-.flex-row {
-  display: flex;
-  flex-direction: row;
-}
 .form-group {
   select {
     /* Удаляет стандартное отображение браузера (включая родную стрелку) */
@@ -359,6 +350,16 @@
   gap: 120px;
 }
 
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
 .justify-content-center {
   justify-content: center;
 }
@@ -434,32 +435,11 @@
       flex-direction: column;
       gap: 40px;
 
-      .infoTitle {
-        width: 580px;
-        height: 104px;
-        p {
-          font-weight: 400;
-          font-style: Regular;
-          font-size: 24px;
-          line-height: 20px;
-          letter-spacing: 0%;
-          color: #f2be22;
-        }
-
-        h2 {
-          font-weight: 800;
-          font-style: ExtraBold;
-          font-size: 32px;
-          line-height: 120%;
-          letter-spacing: 0%;
-        }
-      }
-
       .infoAdventureText {
         width: 580px;
         height: 162px;
         font-weight: 400;
-        font-style: Regular;
+        font-style: normal;
         font-size: 18px;
         line-height: 150%;
         letter-spacing: 0%;
@@ -497,32 +477,11 @@
       justify-self: start;
       gap: 40px;
 
-      .titleOffer {
-        width: 100%;
-        height: 66px;
-        p {
-          font-weight: 400;
-          font-style: Regular;
-          font-size: 24px;
-          line-height: 20px;
-          letter-spacing: 0%;
-          color: #f2be22;
-        }
-
-        h2 {
-          font-weight: 800;
-          font-style: ExtraBold;
-          font-size: 32px;
-          line-height: 120%;
-          letter-spacing: 0%;
-        }
-      }
-
       .textOffer {
         width: 580px;
         height: 81px;
         font-weight: 400;
-        font-style: Regular;
+        font-style: normal;
         font-size: 18px;
         line-height: 150%;
         letter-spacing: 0%;
@@ -563,7 +522,7 @@
           p:last-child {
             font-family: Nunito Sans;
             font-weight: 400;
-            font-style: Regular;
+            font-style: normal;
             font-size: 14px;
             line-height: 20px;
             letter-spacing: 0%;
@@ -603,6 +562,309 @@
     }
     to {
       transform: rotate(0deg);
+    }
+  }
+}
+
+.popularRoutes {
+  padding-top: 80px;
+  padding-bottom: 23px;
+
+  .routesContainer {
+    margin-top: 50px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+
+    .imageRout {
+      position: relative;
+    }
+
+    .starRatingRout {
+      position: absolute;
+      width: 65px;
+      height: 32px;
+      opacity: 1;
+      top: 50px;
+      left: 315px;
+
+      border-top-left-radius: 4px;
+      border-bottom-left-radius: 4px;
+
+      padding-top: 4px;
+      padding-right: 8px;
+      padding-bottom: 4px;
+      padding-left: 8px;
+
+      background: #fdfdfd66;
+      backdrop-filter: blur(4px);
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 14px;
+      line-height: 32px;
+      letter-spacing: 0%;
+    }
+
+    .infoRout {
+      position: absolute;
+      display: block;
+      width: 380px;
+      height: 90px;
+      opacity: 1;
+      bottom: 0;
+      left: 0;
+
+      border-bottom-right-radius: 32px;
+      border-bottom-left-radius: 32px;
+      backdrop-filter: blur(6px);
+      background: #ffffff33;
+      color: #fdfdfd;
+
+      p:first-child {
+        margin-top: 20px;
+        margin-left: 32px;
+        padding-bottom: 1px;
+        opacity: 1;
+
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 24px;
+        line-height: 120%;
+        letter-spacing: 0%;
+      }
+
+      p:last-child {
+        margin-top: 0;
+        margin-left: 32px;
+        font-weight: 400;
+
+        font-style: normal;
+        font-size: 14px;
+        line-height: 18px;
+        letter-spacing: 0%;
+        opacity: 1;
+      }
+    }
+
+    .priceRout {
+      position: absolute;
+      width: 86px;
+      height: 40px;
+      top: 439px;
+      left: 262px;
+
+      border-radius: 4px;
+      background: #ffffff4d;
+      color: #fdfdfd;
+
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 20px;
+      line-height: 24px;
+      letter-spacing: 0%;
+      //задает высоту всей строки, а текст браузер автоматически размещает строго посередине строки по вертикали.
+      line-height: 40px;
+      text-align: center;
+    }
+  }
+}
+
+.travelBlog {
+  background: #f3f5f4;
+  padding-top: 27px;
+  padding-bottom: 23px;
+
+  button {
+    width: 244px;
+    height: 52px;
+    color: var(--white-color);
+    background-color: var(--active-color);
+    margin-bottom: 180px;
+  }
+
+  .blogContainer {
+    margin-top: 40px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    .blogArticles {
+      width: 580px;
+      flex-shrink: 0;
+      min-height: 312px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      background: #fdfdfd;
+
+      .infoArticle {
+        max-width: 294px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        .contentArticle {
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+
+          .articleTitle {
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 24px;
+            line-height: 32px;
+            letter-spacing: 0%;
+          }
+
+          .active-articleTitle {
+            color: #1a3e3e;
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 24px;
+            line-height: 32px;
+            letter-spacing: 0%;
+            text-decoration: underline;
+            text-decoration-style: solid;
+            text-decoration-thickness: 0%;
+          }
+
+          .articleDescription {
+            font-weight: 400;
+            font-style: normal;
+            font-size: 14px;
+            line-height: 20px;
+            letter-spacing: 0%;
+          }
+        }
+
+        .dataLink {
+          display: flex;
+          justify-content: space-between;
+
+          span {
+            color: #f2be22;
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 14px;
+            line-height: 20px;
+            letter-spacing: 0%;
+          }
+
+          a {
+            color: #1a3e3e;
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 14px;
+            line-height: 20px;
+            letter-spacing: 0%;
+          }
+        }
+      }
+    }
+  }
+}
+
+.sectionTitle {
+  width: 580px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .infoTitle {
+    font-weight: 400;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 20px;
+    letter-spacing: 0%;
+    color: #f2be22;
+  }
+
+  .contentTitle {
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 120%;
+    letter-spacing: 0%;
+  }
+}
+
+.list-messages {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .container-messages {
+    position: relative;
+    min-width: 350px;
+    min-height: 70px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid #ffffff;
+    border-radius: 12px;
+    padding: 15px 35px 15px 15px;
+    color: #e8e9eb;
+    display: flex;
+    align-items: center;
+
+    .message {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 15px;
+
+      img {
+        display: block;
+        flex-shrink: 0;
+      }
+
+      .messageContent {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        .infoTitle {
+          margin: 0;
+          font-weight: 716;
+          font-style: Bold;
+          font-size: 16px;
+          line-height: 20px;
+          letter-spacing: 0%;
+        }
+
+        .contentTitle {
+          margin: 0;
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 20px;
+          letter-spacing: 0%;
+        }
+      }
+    }
+    button {
+      all: unset;
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+
+      img {
+        display: block;
+      }
     }
   }
 }

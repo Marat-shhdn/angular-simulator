@@ -134,27 +134,41 @@
       <img class="playIcon" src="/images/play-icon.svg" />
     </div>
     <div class="infoAdventure">
-      <div class="infoTitle">
-        <p>о нашем походе</p>
-        <h2>Исследуйте все горные массивы мира вместе с нами</h2>
-      </div>
+      <ng-container
+        [ngTemplateOutlet]="titleInforms"
+        [ngTemplateOutletContext]="{
+          info: 'о нашем походе',
+          content: 'Исследуйте все горные массивы мира вместе с нами',
+        }"
+      ></ng-container>
       <div class="infoAdventureText">
         Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
         тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат
         Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur" и занялся его
         поисками в классической латинской литературе.
       </div>
-      <button>Программа тура</button>
+      <button
+        (click)="messagesService.addMessage({ text: 'Одобрено', type: TypeMessages.SUCCESS })"
+      >
+        Программа тура
+      </button>
     </div>
   </div>
+
+  <ng-container *ngTemplateOutlet="messagesTmpl; context: { msg: messagesService.messages() }">
+  </ng-container>
 </section>
+
 <section class="ourOffer">
   <div class="container offer">
     <div class="mainOffer">
-      <div class="titleOffer">
-        <p>наше предложение</p>
-        <h2>Лучшие программы для тебя</h2>
-      </div>
+      <ng-container
+        [ngTemplateOutlet]="titleInforms"
+        [ngTemplateOutletContext]="{
+          info: 'наше предложение',
+          content: 'Лучшие программы для тебя',
+        }"
+      ></ng-container>
       <div class="textOffer">
         Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
         тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
@@ -164,7 +178,7 @@
         <div
           class="itemOffer"
           [class.active-offer]="offer.id === selectedOfferId"
-          (mouseenter)="selectOffer(offer.id)"
+          (mouseenter)="selectedOffer(offer.id)"
         >
           <img [src]="offer.img" />
           <div class="offerItemDescription">
@@ -174,7 +188,11 @@
         </div>
       }
 
-      <button>Стоимость программ</button>
+      <button
+        (click)="messagesService.addMessage({ text: 'Что-то дорого', type: TypeMessages.ERROR })"
+      >
+        Стоимость программ
+      </button>
     </div>
     <div class="imagesOffer">
       <img src="/images/offer-lake.png" />
@@ -183,4 +201,110 @@
       <img src="/images/offer-mountain.png" />
     </div>
   </div>
+  <ng-container *ngTemplateOutlet="messagesTmpl; context: { msg: messagesService.messages() }">
+  </ng-container>
 </section>
+
+<section class="popularRoutes">
+  <div class="container flex-column align-items-center">
+    <ng-container
+      [ngTemplateOutlet]="titleInforms"
+      [ngTemplateOutletContext]="{
+        info: 'по версии отдыхающих',
+        content: 'Популярные направления',
+        align: 'center',
+      }"
+    ></ng-container>
+
+    <div class="routesContainer">
+      @for (rout of routes; track rout.id) {
+        <div class="imageRout">
+          <img [src]="rout.img" width="380" height="500" />
+          <div class="starRatingRout">
+            <img src="/images/star-icon.svg" width="24" height="24" />
+            <span>{{ rout.starRating }}</span>
+          </div>
+          <div class="infoRout">
+            <p>{{ rout.title }}</p>
+            <p>{{ rout.description }}</p>
+          </div>
+          <div class="priceRout">{{ rout.price }}</div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="travelBlog">
+  <ng-container *ngTemplateOutlet="messagesTmpl; context: { msg: messagesService.messages() }">
+  </ng-container>
+  <div class="container flex-column align-items-center">
+    <button (click)="messagesService.addMessage({ text: 'Очень весело', type: TypeMessages.INFO })">
+      Рейтинг направлений
+    </button>
+
+    <ng-container
+      [ngTemplateOutlet]="titleInforms"
+      [ngTemplateOutletContext]="{
+        info: 'делимся впечатлениями',
+        content: 'Блог о путешествиях',
+        align: 'center',
+      }"
+    ></ng-container>
+
+    <div class="blogContainer">
+      @for (article of articles; track article.id) {
+        <div class="blogArticles">
+          <img [src]="article.img" width="230" height="280" />
+          <div class="infoArticle">
+            <div class="contentArticle">
+              <div
+                class="articleTitle"
+                [class.active-articleTitle]="article.id === selectedArticleId"
+                (mouseenter)="selectedArticle(article.id)"
+              >
+                {{ article.title }}
+              </div>
+              <div class="articleDescription">{{ article.description }}</div>
+            </div>
+            <div class="dataLink">
+              <span>{{ article.date }}</span>
+              <a href="{{ article.link }}">Читвть статью</a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<ng-template #titleInforms let-info="info" let-content="content" let-align="align">
+  <div class="sectionTitle" [style.align-items]="align || 'start'">
+    <span class="infoTitle">{{ info }}</span>
+    <span class="contentTitle">{{ content }}</span>
+  </div>
+</ng-template>
+
+<ng-template #messagesTmpl let-msg="msg">
+  <div
+    class="list-messages"
+    (mouseenter)="messagesService.deleteAllTimers()"
+    (mouseleave)="messagesService.startAllTimers()"
+  >
+    @for (content of msg; track content.id) {
+      <div class="container-messages">
+        <div class="message">
+          <img src="/images/message-icon.svg" alt="Иконка уведомления" width="40" height="40" />
+
+          <div class="messageContent">
+            <p class="infoTitle">{{ content.type }}</p>
+            <p class="contentTitle">{{ content.text }}</p>
+          </div>
+        </div>
+        <button (click)="messagesService.closeMessage(content.id)" aria-label="Закрыть">
+          <img src="/images/close-message-icon.svg" alt="Закрыть" />
+        </button>
+      </div>
+    }
+  </div>
+</ng-template>
