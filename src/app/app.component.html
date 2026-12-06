@@ -50,7 +50,12 @@
             class="adventure-form flex-row gap-24 justify-content-space-between align-items-flex-start"
           >
             <div class="form-group gap-8 flex-column">
-              <select class="form-item select" name="locations-list" [(ngModel)]="formLocation">
+              <select
+                id="form-list-location"
+                class="form-item select"
+                name="locations-list"
+                [(ngModel)]="formLocation"
+              >
                 <option value="" disabled selected>Локация тура</option>
                 @for (location of locations; track location.id) {
                   <option [value]="location.name">{{ location.meaning }}</option>
