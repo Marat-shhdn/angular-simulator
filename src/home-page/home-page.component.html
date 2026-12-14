@@ -1,0 +1,189 @@
+<section class="aboutAdventure">
+  <div class="container programTour">
+    <div class="videoRewiew">
+      <img src="/images/video-rewiew-first.png" />
+      <img class="secondImgVideoRewiew" src="/images/video-rewiew-second.png" />
+      <img class="playIcon" src="/images/play-icon.svg" />
+    </div>
+    <div class="infoAdventure">
+      <ng-container
+        [ngTemplateOutlet]="titleInforms"
+        [ngTemplateOutletContext]="{
+          info: 'о нашем походе',
+          content: 'Исследуйте все горные массивы мира вместе с нами',
+        }"
+      ></ng-container>
+      <div class="infoAdventureText">
+        Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+        тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат
+        Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur" и занялся его
+        поисками в классической латинской литературе.
+      </div>
+      <button
+        (click)="messagesService.showSuccess({ text: 'Одобрено', type: TypeMessages.SUCCESS })"
+      >
+        Программа тура
+      </button>
+    </div>
+  </div>
+
+  <section class="ourOffer">
+    <div class="container offer">
+      <div class="mainOffer">
+        <ng-container
+          [ngTemplateOutlet]="titleInforms"
+          [ngTemplateOutletContext]="{
+            info: 'наше предложение',
+            content: 'Лучшие программы для тебя',
+          }"
+        ></ng-container>
+        <div class="textOffer">
+          Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+          тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
+        </div>
+
+        @for (offer of offers; track offer.id) {
+          <div
+            class="itemOffer"
+            [class.active-offer]="offer.id === selectedOfferId"
+            (mouseenter)="selectedOffer(offer.id)"
+          >
+            <img [src]="'/images/' + offer.img + '.svg'" />
+            <div class="offerItemDescription">
+              <p>{{ offer.title }}</p>
+              <p>{{ offer.description }}</p>
+            </div>
+          </div>
+        }
+
+        <button
+          (click)="messagesService.showError({ text: 'Что-то дорого', type: TypeMessages.ERROR })"
+        >
+          Стоимость программ
+        </button>
+      </div>
+      <div class="imagesOffer">
+        <img src="/images/offer-lake.png" />
+        <img src="/images/offer-canyon.png" />
+        <img src="/images/offer-winter.png" />
+        <img src="/images/offer-mountain.png" />
+      </div>
+    </div>
+  </section>
+
+  <section class="popularRoutes">
+    <div class="container flex-column align-items-center">
+      <ng-container
+        [ngTemplateOutlet]="titleInforms"
+        [ngTemplateOutletContext]="{
+          info: 'по версии отдыхающих',
+          content: 'Популярные направления',
+          align: 'center',
+        }"
+      ></ng-container>
+
+      <div class="routesContainer">
+        @for (rout of routes; track rout.id) {
+          <div class="imageRout">
+            <img [src]="'/images/' + rout.img + '.png'" width="380" height="500" />
+            <div class="starRatingRout">
+              <img src="/images/star-icon.svg" width="24" height="24" />
+              <span>{{ rout.starRating }}</span>
+            </div>
+            <div class="infoRout">
+              <p>{{ rout.title }}</p>
+              <p>{{ rout.description }}</p>
+            </div>
+            <div class="priceRout">{{ rout.price }} &#x24;</div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="travelBlog">
+    <div class="container flex-column align-items-center">
+      <button (click)="messagesService.showInfo({ text: 'Очень весело', type: TypeMessages.INFO })">
+        Рейтинг направлений
+      </button>
+
+      <ng-container
+        [ngTemplateOutlet]="titleInforms"
+        [ngTemplateOutletContext]="{
+          info: 'делимся впечатлениями',
+          content: 'Блог о путешествиях',
+          align: 'center',
+        }"
+      ></ng-container>
+
+      <div class="blogContainer">
+        @for (article of articles; track article.id) {
+          <div class="blogArticles">
+            <img [src]="'/images/' + article.img + '.png'" width="230" height="280" />
+            <div class="infoArticle">
+              <div class="contentArticle">
+                <div
+                  class="articleTitle"
+                  [class.active-articleTitle]="article.id === selectedArticleId"
+                  (mouseenter)="selectedArticle(article.id)"
+                >
+                  {{ article.title }}
+                </div>
+                <div class="articleDescription">{{ article.description }}</div>
+              </div>
+              <div class="dataLink">
+                <span>{{ article.date }}</span>
+                <a href="{{ article.link }}">Читвть статью</a>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="impressions">
+    <div class="container flex-column align-items-center">
+      <button
+        (click)="messagesService.showSuccess({ text: 'Ознакомтесь!', type: TypeMessages.SUCCESS })"
+      >
+        Другие материалы
+      </button>
+      <ng-container
+        [ngTemplateOutlet]="titleInforms"
+        [ngTemplateOutletContext]="{
+          info: 'фото-отчет',
+          content: 'Делимся впечатлениями',
+          align: 'center',
+        }"
+      ></ng-container>
+      <div class="collage">
+        <img src="/images/balloon-impressions.png" width="580px" height="250px" />
+        <img src="/images/map-impressions.png" width="280px" height="250px" />
+        <img src="/images/ship-impressions.png" width="280px" height="250px" />
+        <img src="/images/beach-impressions.png" width="280px" height="250px" />
+        <img src="/images/rocks-impressions.png" width="580px" height="250px" />
+        <img src="/images/book-impressions.png" width="280px" height="250px" />
+      </div>
+      <button
+        class="pinterest-button"
+        (click)="messagesService.showInfo({ text: 'Веселый картинки', type: TypeMessages.INFO })"
+      >
+        Наш pinterest
+      </button>
+    </div>
+  </section>
+
+  <ng-template
+    #titleInforms
+    let-info="info"
+    let-content="content"
+    let-align="align"
+    let-font="font"
+  >
+    <div class="sectionTitle" [style.align-items]="align || 'start'">
+      <span class="infoTitle">{{ info }}</span>
+      <span class="contentTitle" [style.font-size.px]="font || '32'">{{ content }}</span>
+    </div>
+  </ng-template>
+</section>

@@ -2,85 +2,37 @@ import { Component } from '@angular/core';
 import { inject } from '@angular/core';
 import './traning';
 import './collection';
-
 import { Colors } from '../enums/color';
-import { OFFERS } from '../interfaces/IOffer';
-import { LOCATIONS } from '../interfaces/ILocation';
-import { MEMBERS } from '../interfaces/IMember';
-import { ROUTES } from '../interfaces/IRoute';
-import { ARTICLES } from '../interfaces/IArticle';
-
-import { TypeMessages } from '../enums/type-message.enum';
-import { MessagesService } from '../messages.service';
 import { LocalStorageService } from '../local-storage.service';
-
-import { NgModel } from '@angular/forms';
-import { MatInputModule } from '@angular/material/input';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { provideNativeDateAdapter } from '@angular/material/core';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { DatePipe, NgTemplateOutlet } from '@angular/common';
-import { timer } from 'rxjs';
-
-const today = new Date();
-const month = today.getMonth();
-const year = today.getFullYear();
+import { HeaderComponent } from '../header/header.component';
+import { FooterComponent } from '../footer/footer.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { RouterOutlet } from '@angular/router';
+import { MessageComponent } from '../message/message.component';
 
 @Component({
   selector: 'app-root',
   imports: [
-    DatePipe,
+    MessageComponent,
+    HeaderComponent,
+    FooterComponent,
     FormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatDatepickerModule,
-    MatNativeDateModule,
     ReactiveFormsModule,
-    NgTemplateOutlet,
+    RouterOutlet,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
-  providers: [DatePipe],
 })
 export class AppComponent {
-  public readonly messagesService = inject(MessagesService);
   private localStorageService = inject(LocalStorageService);
 
-  protected readonly TypeMessages = TypeMessages;
-
-  readonly minDate = new Date();
-  readonly campaignOne = new FormGroup({
-    start: new FormControl<Date | null>(null),
-    end: new FormControl<Date | null>(null),
-  });
-
-  companyLabelUrl: string = '/images/label-icon.svg';
-  companyName: string = 'румтибет';
   status: string = 'loading';
-  selectedOfferId!: number;
-  selectedArticleId!: number;
-  formLocation: string = '';
-  formMember: string = '';
-  clicker: number = 0;
-  dateDisplay: string = '';
-  nameButton: string = 'Показать дату';
-  timer: any = null;
-  liveInput!: string;
   waitingTime: boolean = true;
 
-  offers = OFFERS;
-  locations = LOCATIONS;
-  members = MEMBERS;
-  routes = ROUTES;
-  articles = ARTICLES;
-
-  constructor(private datePipe: DatePipe) {
+  constructor() {
     this.storagedDateLastVisit();
     this.getCountVisits();
     this.isThousandVisit();
-    console.log(this.formLocation);
     setTimeout(() => {
       this.waitingTime = false;
     }, 1000);
@@ -110,36 +62,5 @@ export class AppComponent {
   isThousandVisit(): void {
     const countVisit: number = this.localStorageService.getStor('countOfEntrances') || 0;
     if (countVisit > 1000) this.localStorageService.deltemStor('countOfEntrances');
-  }
-
-  selectedOffer(offerId: number): void {
-    this.selectedOfferId = offerId;
-  }
-
-  selectedArticle(articleId: number): void {
-    this.selectedArticleId = articleId;
-  }
-  changeString(): void {
-    if (!this.timer) {
-      this.nameButton = 'Показать кликер';
-      this.dateDisplay = this.datePipe.transform(new Date(), 'dd.MM.yyyy HH:mm:ss') || '';
-      this.timer = setInterval(() => {
-        this.dateDisplay = this.datePipe.transform(new Date(), 'dd.MM.yyyy HH:mm:ss') || '';
-      }, 1000);
-    } else {
-      clearInterval(this.timer);
-      this.timer = null;
-      this.dateDisplay = '';
-      this.nameButton = 'Показать дату';
-    }
-  }
-  substractOne(): void {
-    if (this.timer) return;
-    this.clicker--;
-  }
-
-  addOne(): void {
-    if (this.timer) return;
-    this.clicker++;
   }
 }

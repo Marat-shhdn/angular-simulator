@@ -1,0 +1,396 @@
+.aboutAdventure {
+  width: 100%;
+  background-color: #ffffff;
+
+  .programTour {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    align-items: center;
+    gap: 120px;
+
+    margin: 0 auto;
+    margin-top: 100px;
+    margin-bottom: 100px;
+    height: 526px;
+
+    .videoRewiew {
+      position: relative;
+      min-width: 480px;
+      height: 526px;
+
+      .secondImgVideoRewiew {
+        position: absolute;
+        top: 126px;
+        left: 130px;
+      }
+
+      .playIcon {
+        z-index: 3;
+        position: absolute;
+        top: 301px;
+        left: 286px;
+      }
+    }
+
+    .infoAdventure {
+      width: 580px;
+      height: 398px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+
+      .infoAdventureText {
+        width: 580px;
+        height: 162px;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 18px;
+        line-height: 150%;
+        letter-spacing: 0%;
+      }
+
+      button {
+        width: 200px;
+        height: 52px;
+        color: var(--white-color);
+        background-color: var(--active-color);
+      }
+    }
+  }
+}
+.ourOffer {
+  width: 100%;
+  height: 771px;
+  background-color: #f3f5f4;
+  padding: 80px 0 100px;
+
+  .offer {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    align-items: center;
+    gap: 90px;
+    margin: 0 auto;
+    height: 591px;
+
+    .mainOffer {
+      width: 580px;
+      height: 591px;
+      display: flex;
+      flex-direction: column;
+      justify-self: start;
+      gap: 40px;
+
+      .textOffer {
+        width: 580px;
+        height: 81px;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 18px;
+        line-height: 150%;
+        letter-spacing: 0%;
+      }
+
+      .active-offer {
+        background-color: #ebebeb;
+        // мягкая тень вокруг карточки (сдвиг по вертикали 8 пикселей, размытие 20 пикселей, темно-бирюзовый/зеленоватый полупрозрачный цвет).
+        //Это создает эффект, будто карточка «приподнялась» над страницей.
+        box-shadow: 0 8px 20px rgba(26, 62, 62, 0.12);
+        // — карточка физически сдвигается на 3 пикселя вверх по вертикали (Y), усиливая ощущение объема и интерактивности.
+        transform: translateY(-3px);
+      }
+      .itemOffer {
+        width: 100%;
+        height: 64px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 14px;
+
+        img {
+          width: 36px;
+          height: 36px;
+          flex-shrink: 0; // Запрещаем иконке сжиматься/деформироваться
+        }
+        .offerItemDescription {
+          max-width: 514px;
+          display: flex;
+          justify-content: center;
+          flex-direction: column;
+
+          p:first-child {
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 18px;
+            line-height: 20px;
+            letter-spacing: 1.2%;
+          }
+
+          p:last-child {
+            font-family: Nunito Sans;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 14px;
+            line-height: 20px;
+            letter-spacing: 0%;
+          }
+        }
+      }
+
+      button {
+        width: 236px;
+        height: 52px;
+        color: var(--white-color);
+        background-color: var(--active-color);
+      }
+    }
+
+    .imagesOffer {
+      width: 510px;
+      height: 510px;
+
+      img:hover {
+        transform: scale(1.03);
+        box-shadow: 0 12px 24px rgba(26, 62, 62, 0.22);
+      }
+    }
+  }
+}
+
+.popularRoutes {
+  padding-top: 80px;
+  padding-bottom: 23px;
+
+  .routesContainer {
+    margin-top: 50px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+
+    .imageRout {
+      position: relative;
+
+      img:hover {
+        transform: scale(1.03);
+        box-shadow: 0 12px 24px rgba(26, 62, 62, 0.22);
+      }
+    }
+
+    .starRatingRout {
+      position: absolute;
+      width: 65px;
+      height: 32px;
+      opacity: 1;
+      top: 50px;
+      left: 315px;
+
+      border-top-left-radius: 4px;
+      border-bottom-left-radius: 4px;
+
+      padding-top: 4px;
+      padding-right: 8px;
+      padding-bottom: 4px;
+      padding-left: 8px;
+
+      background: #fdfdfd66;
+      backdrop-filter: blur(4px);
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 14px;
+      line-height: 32px;
+      letter-spacing: 0%;
+    }
+
+    .infoRout {
+      position: absolute;
+      display: block;
+      width: 380px;
+      height: 90px;
+      opacity: 1;
+      bottom: 0;
+      left: 0;
+
+      border-bottom-right-radius: 32px;
+      border-bottom-left-radius: 32px;
+      backdrop-filter: blur(6px);
+      background: #ffffff33;
+      color: #fdfdfd;
+
+      p:first-child {
+        margin-top: 20px;
+        margin-left: 32px;
+        padding-bottom: 1px;
+        opacity: 1;
+
+        font-weight: 700;
+        font-style: Bold;
+        font-size: 24px;
+        line-height: 120%;
+        letter-spacing: 0%;
+      }
+
+      p:last-child {
+        margin-top: 0;
+        margin-left: 32px;
+        font-weight: 400;
+
+        font-style: normal;
+        font-size: 14px;
+        line-height: 18px;
+        letter-spacing: 0%;
+        opacity: 1;
+      }
+    }
+
+    .priceRout {
+      position: absolute;
+      width: 86px;
+      height: 40px;
+      top: 439px;
+      left: 262px;
+
+      border-radius: 4px;
+      background: #ffffff4d;
+      color: #fdfdfd;
+
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 20px;
+      line-height: 24px;
+      letter-spacing: 0%;
+      //задает высоту всей строки, а текст браузер автоматически размещает строго посередине строки по вертикали.
+      line-height: 40px;
+      text-align: center;
+    }
+  }
+}
+
+.travelBlog {
+  background: #f3f5f4;
+  padding-top: 27px;
+  padding-bottom: 23px;
+
+  button {
+    width: 244px;
+    height: 52px;
+    color: var(--white-color);
+    background-color: var(--active-color);
+    margin-bottom: 180px;
+  }
+
+  .blogContainer {
+    margin-top: 40px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    .blogArticles {
+      width: 580px;
+      flex-shrink: 0;
+      min-height: 312px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      background: #fdfdfd;
+
+      .infoArticle {
+        max-width: 294px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        .contentArticle {
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+
+          .articleTitle {
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 24px;
+            line-height: 32px;
+            letter-spacing: 0%;
+          }
+
+          .active-articleTitle {
+            color: #1a3e3e;
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 24px;
+            line-height: 32px;
+            letter-spacing: 0%;
+            text-decoration: underline;
+            text-decoration-style: solid;
+            text-decoration-thickness: 0%;
+          }
+
+          .articleDescription {
+            font-weight: 400;
+            font-style: normal;
+            font-size: 14px;
+            line-height: 20px;
+            letter-spacing: 0%;
+          }
+        }
+
+        .dataLink {
+          display: flex;
+          justify-content: space-between;
+
+          span {
+            color: #f2be22;
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 14px;
+            line-height: 20px;
+            letter-spacing: 0%;
+          }
+
+          a {
+            color: #1a3e3e;
+            font-weight: 700;
+            font-style: Bold;
+            font-size: 14px;
+            line-height: 20px;
+            letter-spacing: 0%;
+          }
+        }
+      }
+    }
+  }
+}
+
+.impressions {
+  padding-top: 27px;
+  padding-bottom: 98px;
+
+  button {
+    margin-bottom: 100px;
+    width: 220px;
+    height: 52px;
+    color: var(--white-color);
+    background-color: var(--active-color);
+  }
+
+  .collage {
+    margin-top: 40px;
+    margin-bottom: 50px;
+    width: 1180px;
+    height: 520px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .pinterest-button {
+    width: 178px;
+  }
+}
