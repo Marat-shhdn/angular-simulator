@@ -10,7 +10,35 @@ export class MessagesService {
   // создание колекции timers для хранения активных таймеров, где каждому таймеру будет соотвествовать id строка
   private readonly timers = new Map<string, ReturnType<typeof setTimeout>>();
 
-  public addMessage(message: Omit<IMessage, 'id'>): void {
+  public deleteAllTimers(): void {
+    this.messageState().forEach((item) => {
+      this.deleteTimer(item.id);
+    });
+  }
+
+  public startAllTimers(): void {
+    this.messageState().forEach((item) => {
+      this.startTimer(item.id);
+    });
+  }
+
+  showWarn(message: Omit<IMessage, 'id'>): void {
+    this.addMessage(message);
+  }
+
+  showSuccess(message: Omit<IMessage, 'id'>): void {
+    this.addMessage(message);
+  }
+
+  showInfo(message: Omit<IMessage, 'id'>): void {
+    this.addMessage(message);
+  }
+
+  showError(message: Omit<IMessage, 'id'>): void {
+    this.addMessage(message);
+  }
+
+  private addMessage(message: Omit<IMessage, 'id'>): void {
     const id = crypto.randomUUID();
     const { text, type } = message;
     this.startTimer(id);
@@ -36,17 +64,5 @@ export class MessagesService {
       clearTimeout(timer);
       this.timers.delete(id);
     }
-  }
-
-  public deleteAllTimers(): void {
-    this.messageState().forEach((item) => {
-      this.deleteTimer(item.id);
-    });
-  }
-
-  public startAllTimers(): void {
-    this.messageState().forEach((item) => {
-      this.startTimer(item.id);
-    });
   }
 }

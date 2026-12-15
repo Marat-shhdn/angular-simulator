@@ -1,0 +1,109 @@
+.header {
+  color: var(--white-color);
+  background: #18121e80;
+  height: 156px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container-content {
+  width: 60px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 130px;
+
+  .clickerAndTimer {
+    width: 270px;
+    height: 44px;
+    position: absolute;
+    top: 50px;
+    left: 907px;
+    border: 2px solid var(--input-button-color);
+    display: flex;
+    justify-content: end;
+
+    span {
+      min-width: 120px;
+      text-align: center;
+      color: var(--white-color);
+      font-weight: 600;
+      font-style: SemiBold;
+      font-size: 20px;
+      line-height: 16px;
+      letter-spacing: 1.2%;
+      display: flex;
+      align-items: center;
+
+      button {
+        /* 1. Сбрасываем абсолютно все дефолтные свойства кнопки */
+        all: unset;
+        /* 2. Заставляем кнопку наследовать параметры шрифта от родителя */
+        font: inherit;
+        color: var(--active-color);
+        padding: 0 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        &:disabled {
+          color: var(--white-color);
+        }
+      }
+    }
+    .clicker {
+      font-size: 30px;
+    }
+    button {
+      padding: 0 3px;
+      width: max-content;
+      height: 44px;
+    }
+  }
+
+  button {
+    width: 158px;
+    height: 44px;
+    color: var(--active-color);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: 1.2%;
+    cursor: pointer;
+  }
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 40%;
+  text-transform: uppercase;
+}
+
+.main-menu {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+
+  a {
+    color: var(--white-color);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .active-link {
+    text-decoration: underline;
+    color: var(--active-color);
+  }
+}

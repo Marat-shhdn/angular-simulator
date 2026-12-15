@@ -1,0 +1,74 @@
+.list-messages {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .container-messages {
+    position: relative;
+    min-width: 350px;
+    min-height: 70px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid #ffffff;
+    border-radius: 12px;
+    padding: 15px 35px 15px 15px;
+    color: #e8e9eb;
+    display: flex;
+    align-items: center;
+
+    .message {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 15px;
+
+      img {
+        display: block;
+        flex-shrink: 0;
+      }
+
+      .messageContent {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        .infoTitle {
+          margin: 0;
+          font-weight: 716;
+          font-style: Bold;
+          font-size: 16px;
+          line-height: 20px;
+          letter-spacing: 0%;
+        }
+
+        .contentTitle {
+          margin: 0;
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 20px;
+          letter-spacing: 0%;
+        }
+      }
+    }
+    button {
+      all: unset;
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+
+      img {
+        display: block;
+      }
+    }
+  }
+}

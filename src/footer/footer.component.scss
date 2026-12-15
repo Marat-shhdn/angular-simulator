@@ -1,0 +1,177 @@
+.footer {
+  position: relative;
+  padding-top: 178px;
+  background: #1a3e3e;
+  height: 587px;
+
+  .subscribe {
+    padding: 40px 100px 40px 100px;
+    position: absolute;
+    background: #fdfdfd;
+    box-shadow: 0px 0px 15px 0px #18121e1f;
+    top: 0;
+    left: 50%;
+    translate: -50% -50%;
+    width: 1180px;
+    height: 196px;
+    opacity: 1;
+    display: flex;
+    justify-content: space-between;
+
+    .footerForm {
+      display: flex;
+      flex-direction: column;
+
+      label {
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 20px;
+        letter-spacing: 0%;
+      }
+      .inputButton {
+        display: flex;
+        gap: 16px;
+        margin-top: 8px;
+        margin-bottom: 8px;
+
+        input {
+          all: unset;
+          width: 280px;
+          height: 44px;
+          padding-left: 16px;
+          font-weight: 300;
+          font-style: Light;
+          font-size: 14px;
+          line-height: 20px;
+          letter-spacing: 0%;
+          background: #f3f5f4;
+        }
+
+        button {
+          width: 240px;
+          height: 44px;
+          color: var(--white-color);
+          background-color: var(--active-color);
+          font-weight: 600;
+          font-size: 16px;
+          line-height: 20px;
+          letter-spacing: 1.2%;
+        }
+      }
+
+      p {
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 18px;
+        letter-spacing: 0%;
+
+        span {
+          text-decoration: underline;
+          text-decoration-style: solid;
+          text-decoration-thickness: 0%;
+        }
+      }
+    }
+  }
+
+  .contentFooter {
+    display: flex;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 0%;
+    color: #ffffff;
+
+    gap: 20px;
+
+    .aboutCompany {
+      width: 480px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      .infoCompany {
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+
+        p:first-child {
+          font-weight: 700;
+          font-size: 20px;
+          line-height: 24px;
+          letter-spacing: 0%;
+        }
+
+        p:last-child {
+          padding-right: 24px;
+        }
+      }
+
+      .contacts {
+        .phonEmail {
+          display: flex;
+          justify-content: start;
+          gap: 24px;
+          margin-bottom: 32px;
+
+          .email {
+            color: inherit;
+          }
+
+          .phone {
+            color: inherit;
+          }
+        }
+
+        .social {
+          display: flex;
+          justify-content: start;
+          gap: 18px;
+        }
+      }
+    }
+
+    .importantPoints {
+      display: flex;
+      gap: 120px;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 24px;
+      letter-spacing: 0%;
+
+      ul {
+        list-style: none;
+        margin-top: 20px;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 18px;
+        letter-spacing: 0%;
+
+        li {
+          margin-bottom: 16px; /* укажите нужное значение */
+          display: flex;
+          align-items: center; /* Выравнивание по верхней строке текста */
+          gap: 10px;
+        }
+
+        li::before {
+          content: '';
+          margin: 0px;
+          width: 6px; /* Нужная ширина иконки */
+          height: 10px; /* Нужная высота иконки */
+          background: url('/images/right-arrow-icon.svg') no-repeat center / contain;
+        }
+      }
+    }
+  }
+
+  .legalInformation {
+    height: 66px;
+    background: #18121e;
+    color: #ffffff;
+
+    .detailsOwner {
+      text-decoration: underline;
+    }
+  }
+}

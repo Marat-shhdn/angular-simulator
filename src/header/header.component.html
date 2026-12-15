@@ -1,0 +1,37 @@
+<header class="header">
+  <div class="container">
+    <div class="container-content position-relative">
+      <div class="label">
+        <div>
+          <img [src]="companyLabelUrl" alt="Label" />
+        </div>
+        <p>{{ companyName }}</p>
+      </div>
+
+      <nav class="main-menu">
+        @for (nav of navigators; track nav.id) {
+          <a
+            routerLink="{{ nav.link }}"
+            routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{ exact: true }"
+            >{{ nav.title }}</a
+          >
+        }
+      </nav>
+
+      <div><button>Консультация</button></div>
+      <div class="clickerAndTimer">
+        @if (!timer) {
+          <span class="clicker">
+            <button (click)="substractOne()" [disabled]="clicker === 0">-</button>
+            {{ clicker }}
+            <button (click)="addOne()">+</button>
+          </span>
+        } @else {
+          <span>{{ dateDisplay }}</span>
+        }
+        <button (click)="changeString()">{{ nameButton }}</button>
+      </div>
+    </div>
+  </div>
+</header>
