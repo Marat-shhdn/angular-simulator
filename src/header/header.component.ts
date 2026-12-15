@@ -1,30 +1,12 @@
 import { Component } from '@angular/core';
-import { DatePipe } from '@angular/common';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatNativeDateModule } from '@angular/material/core';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { LOCATIONS } from '../interfaces/ILocation';
-import { MEMBERS } from '../interfaces/IMember';
+import { FormsModule } from '@angular/forms';
 import { NAVIGATORS } from '../interfaces/INavigation';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-
-const today = new Date();
-const month = today.getMonth();
-const year = today.getFullYear();
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-header',
-  imports: [
-    DatePipe,
-    FormsModule,
-    MatFormFieldModule,
-    MatDatepickerModule,
-    MatNativeDateModule,
-    ReactiveFormsModule,
-    RouterLink,
-    RouterLinkActive,
-  ],
+  imports: [FormsModule, RouterLink, RouterLinkActive],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
   providers: [DatePipe],
@@ -32,25 +14,15 @@ const year = today.getFullYear();
 export class HeaderComponent {
   companyLabelUrl: string = '/images/label-icon.svg';
   companyName: string = 'румтибет';
+
+  navigators = NAVIGATORS;
   timer: any = null;
   clicker: number = 0;
   dateDisplay: string = '';
   nameButton: string = 'Показать дату';
-  formLocation: string = '';
-  formMember: string = '';
-  liveInput!: string;
-
-  locations = LOCATIONS;
-  members = MEMBERS;
-  navigators = NAVIGATORS;
-
-  readonly minDate = new Date();
-  readonly campaignOne = new FormGroup({
-    start: new FormControl<Date | null>(null),
-    end: new FormControl<Date | null>(null),
-  });
 
   constructor(private datePipe: DatePipe) {}
+
   substractOne(): void {
     if (this.timer) return;
     this.clicker--;

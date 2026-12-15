@@ -1,128 +1,36 @@
 <header class="header">
-  <div class="sub-header">
-    <div class="container">
-      <div class="container-content position-relative">
-        <div class="label">
-          <div>
-            <img [src]="companyLabelUrl" alt="Label" />
-          </div>
-          <p>{{ companyName }}</p>
+  <div class="container">
+    <div class="container-content position-relative">
+      <div class="label">
+        <div>
+          <img [src]="companyLabelUrl" alt="Label" />
         </div>
-
-        <nav class="main-menu">
-          @for (nav of navigators; track nav.id) {
-            <a
-              routerLink="{{ nav.link }}"
-              routerLinkActive="active-link"
-              [routerLinkActiveOptions]="{ exact: true }"
-              >{{ nav.title }}</a
-            >
-          }
-        </nav>
-
-        <div><button>Консультация</button></div>
-        <div class="clickerAndTimer">
-          @if (!timer) {
-            <span class="clicker">
-              <button (click)="substractOne()" [disabled]="clicker === 0">-</button>
-              {{ clicker }}
-              <button (click)="addOne()">+</button>
-            </span>
-          } @else {
-            <span>{{ dateDisplay }}</span>
-          }
-          <button (click)="changeString()">{{ nameButton }}</button>
-        </div>
+        <p>{{ companyName }}</p>
       </div>
-    </div>
-  </div>
 
-  <div class="main-header position-relative">
-    <div class="container">
-      <div class="adventure">
-        <h2 class="form-title">Насладись прогулкой в горах <br />с командой единомышленников</h2>
-        <div class="form-container flex-column align-items-center justify-content-center">
-          <form
-            class="adventure-form flex-row gap-24 justify-content-space-between align-items-flex-start"
+      <nav class="main-menu">
+        @for (nav of navigators; track nav.id) {
+          <a
+            routerLink="{{ nav.link }}"
+            routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{ exact: true }"
+            >{{ nav.title }}</a
           >
-            <div class="form-group gap-8 flex-column">
-              <select
-                id="form-list-location"
-                class="form-item select"
-                name="locations-list"
-                [(ngModel)]="formLocation"
-              >
-                <option value="" disabled selected>Локация тура</option>
-                @for (location of locations; track location.id) {
-                  <option [value]="location.name">{{ location.meaning }}</option>
-                }
-              </select>
-              <label for="form-list-location">выберете из списка</label>
-            </div>
-            <div class="form-group gap-8 flex-column">
-              <div class="gap-8 flex-column">
-                <mat-form-field class="data-form-field">
-                  @if (!campaignOne.value.start && !campaignOne.value.end) {
-                    <div class="datepicker-custom-text">Выберите период</div>
-                  } @else {
-                    <div class="datepicker-custom-text">
-                      {{ campaignOne.value.start | date: 'dd.MM.yyyy' }}
-                      –
-                      {{ campaignOne.value.end | date: 'dd.MM.yyyy' }}
-                    </div>
-                  }
-                  <mat-date-range-input
-                    [formGroup]="campaignOne"
-                    [rangePicker]="campaignOnePicker"
-                    [min]="minDate"
-                    class="hidden-inputs"
-                  >
-                    <input matStartDate formControlName="start" />
-                    <input matEndDate formControlName="end" />
-                  </mat-date-range-input>
-                  <mat-datepicker-toggle matIconSuffix [for]="campaignOnePicker">
-                    <img
-                      matDatepickerToggleIcon
-                      src="/images/calendar-icon.svg"
-                      alt="Календарь"
-                      style="width: 18px; height: 18px"
-                    />
-                  </mat-datepicker-toggle>
-                  <mat-date-range-picker #campaignOnePicker></mat-date-range-picker>
-                </mat-form-field>
-                <label>укажите диапазон</label>
-              </div>
-            </div>
-            <div class="form-group gap-8 flex-column">
-              <div class="gap-8 flex-column">
-                <select
-                  class="form-item select"
-                  name="members-list"
-                  id="form-list-members"
-                  [(ngModel)]="formMember"
-                >
-                  <option value="" disabled selected>Участники</option>
-                  @for (member of members; track member.id) {
-                    <option [value]="member.name">{{ member.meaning }}</option>
-                  }
-                </select>
-                <label for="form-list-members">выберете из списка</label>
-              </div>
-            </div>
-            <button
-              type="submit"
-              class="submit-btn"
-              [disabled]="
-                !formLocation || !formMember || !campaignOne.value.start || !campaignOne.value.end
-              "
-            >
-              Найти программу
-            </button>
-          </form>
-        </div>
-        <div class="liveInput">
-          <input placeholder="Живой инпут" [(ngModel)]="liveInput" />{{ liveInput }}
-        </div>
+        }
+      </nav>
+
+      <div><button>Консультация</button></div>
+      <div class="clickerAndTimer">
+        @if (!timer) {
+          <span class="clicker">
+            <button (click)="substractOne()" [disabled]="clicker === 0">-</button>
+            {{ clicker }}
+            <button (click)="addOne()">+</button>
+          </span>
+        } @else {
+          <span>{{ dateDisplay }}</span>
+        }
+        <button (click)="changeString()">{{ nameButton }}</button>
       </div>
     </div>
   </div>
