@@ -1,14 +1,7 @@
-@if (waitingTime) {
-  <div class="download-page">
-    <img class="download-icon" src="/images/download-icon.svg" />
-  </div>
-}
+<app-loader></app-loader>
 <app-message></app-message>
-
 <app-header></app-header>
-
-<main class="content">
+<main>
   <router-outlet></router-outlet>
 </main>
-
 <app-footer></app-footer>

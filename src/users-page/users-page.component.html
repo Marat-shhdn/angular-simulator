@@ -1,1 +1,74 @@
-<p>users-page works!</p>
+<app-message></app-message>
+<section class="users">
+  <div class="title-users">Список Пользователей</div>
+
+  @let users = users$ | async;
+  <div class="cards-container flex-row justify-content-center flex-wrap column-gap-54 row-gap-70">
+    @if (users && users.length > 0) {
+      @for (user of users; track user.id) {
+        <div class="card-container">
+          <div class="card-title">
+            <p>{{ user.name }}</p>
+            <p>{{ user.username }}</p>
+          </div>
+          <div class="card-content">
+            <p class="group-name">Контакты</p>
+            <p class="group-item">
+              <span class="item-label">Эл. почта:</span
+              ><span class="item-date color-yellow">{{ user.email }}</span>
+            </p>
+            <p class="group-item">
+              <span class="item-label">Телефон:</span
+              ><span class="item-date">{{ user.phone }}</span>
+            </p>
+            <p class="group-item">
+              <span class="item-label">Веб-сайт:</span
+              ><span class="item-date color-yellow">{{ user.website }}</span>
+            </p>
+
+            <p class="group-name">Адрес Проживания</p>
+            <p class="group-item">
+              <span class="item-label">Город:</span
+              ><span class="item-date">{{ user.address.city }}</span>
+            </p>
+            <p class="group-item">
+              <span class="item-label">Улица:</span
+              ><span class="item-date">{{ user.address.street }}</span>
+            </p>
+            <p class="group-item">
+              <span class="item-label">Офис:</span
+              ><span class="item-date">{{ user.address.suite }}</span>
+            </p>
+            <p class="group-item">
+              <span class="item-label">Индекс:</span
+              ><span class="item-date">{{ user.address.zipcode }}</span>
+            </p>
+            <p class="group-item">
+              <span class="item-label">Координаты:</span
+              ><span class="item-date geo">
+                <span>{{ user.address.geo.lat }}</span>
+                <span>{{ user.address.geo.lng }}</span>
+              </span>
+            </p>
+
+            <p class="group-name">Место работы</p>
+            <p class="group-item">
+              <span class="item-label">Компания:</span
+              ><span class="item-date">{{ user.company.name }}</span>
+            </p>
+            <p class="group-item">
+              <span class="item-label">Миссия:</span
+              ><span class="catchPhrase">{{ user.company.catchPhrase }}</span>
+            </p>
+            <p class="group-item">
+              <span class="item-label">Специализация:</span
+              ><span class="item-date">{{ user.company.bs }}</span>
+            </p>
+          </div>
+        </div>
+      }
+    } @else {
+      <div class="noUsers">Нет пользователей для отображения</div>
+    }
+  </div>
+</section>

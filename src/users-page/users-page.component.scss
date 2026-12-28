@@ -1,5 +1,175 @@
-p {
-  margin: 100px;
-  font-size: 32px;
-  text-align: center;
+:host {
+  display: flex;
+  flex-direction: column;
+
+  // Задаём фиксированную высоту именно этому компоненту
+  height: 85vh; // На всю высоту экрана (или укажите конкретно, например: 600px)
+  overflow: hidden; // Запрещаем самому компоненту растягиваться от контента
+}
+
+.users {
+  background: #f3f5f4;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 80px;
+
+  .title-users {
+    flex-shrink: 0; // Запрещаем заголовку сжиматься, когда карточек много
+    max-width: 558px;
+    max-height: 30px;
+    margin: 80px auto;
+    font-weight: 800;
+    font-size: 48px;
+    line-height: 29.9px;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: #1d3939;
+  }
+
+  .cards-container {
+    max-width: 1460px;
+    width: 100%;
+    margin: 0 auto;
+    flex: 1; // Занимает всё оставшееся место до низа экрана
+    min-height: 0; // Разрешает блоку не растягиваться от контента
+    max-height: 1310px;
+    overflow-y: auto; // Включает прокрутку ТОЛЬКО здесь
+
+    .card-container {
+      width: 100%;
+      max-width: 440px;
+      max-height: 630px;
+      border-top: 4px solid #d4a373;
+      padding: 35px 30px 50px 30px;
+      background: #ffffff;
+
+      .card-title {
+        width: 100%;
+        max-height: 106px;
+        color: #1d3939;
+
+        p:first-child {
+          font-weight: 800;
+          font-size: 26px;
+          line-height: 29.9px;
+          letter-spacing: 0%;
+          vertical-align: middle;
+        }
+
+        p:last-child {
+          font-weight: 700;
+          font-size: 15px;
+          line-height: 17.25px;
+          letter-spacing: 0%;
+          vertical-align: middle;
+          color: #d4a373;
+        }
+      }
+
+      .card-content {
+        display: flex;
+        flex-direction: column;
+
+        .group-name {
+          display: flex;
+          justify-content: start;
+          font-weight: 800;
+          font-size: 12px;
+          line-height: 13.8px;
+          letter-spacing: 1.2px;
+          vertical-align: middle;
+          text-transform: uppercase;
+          margin-top: 25px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+
+          &::after {
+            content: '';
+            width: 211px;
+            height: 0.1px;
+            align-items: center;
+            border: 1px solid #e2e8f0;
+            flex: 1; // Заставляет ::after занять всё свободное пространство справа от текста
+            text-align: center; // Центрирует текст внутри этого свободного пространства
+          }
+        }
+
+        .group-item {
+          margin-top: 10px;
+          display: flex;
+          justify-content: space-between;
+
+          .item-label {
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 19.6px;
+            letter-spacing: 0%;
+            vertical-align: middle;
+            color: #667c7c;
+          }
+
+          .item-date {
+            font-weight: 700;
+            font-size: 14px;
+            line-height: 19.6px;
+            letter-spacing: 0%;
+            text-align: right;
+            vertical-align: middle;
+            color: #1d3939;
+          }
+
+          .catchPhrase {
+            width: 189px;
+            font-weight: 700;
+            font-style: Italic;
+            font-size: 13px;
+            line-height: 18.2px;
+            letter-spacing: 0%;
+            text-align: right;
+            vertical-align: middle;
+            color: #667c7c;
+          }
+
+          .geo {
+            max-width: 247px;
+            max-height: 20px;
+            display: flex;
+            gap: 3.78px;
+            color: #1d3939;
+
+            span {
+              padding: 0.5px 6px;
+              border: 1px solid #e2e8f0;
+              align-items: center;
+              background: #f4f7f5;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.noUsers {
+  width: 558px;
+  height: 105px;
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 29.9px;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  background: #b15757;
+  color: #ffffff;
+  display: flex;
+  align-items: center; // По центру вертикально
+  justify-content: center; // По центру горизонтально
+  text-align: center; // На случай, если текст перенесётся на две строки
+}
+
+.color-yellow {
+  color: #d4a373;
 }
