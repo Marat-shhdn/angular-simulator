@@ -71,6 +71,14 @@ body {
   gap: 120px;
 }
 
+.row-gap-70 {
+  row-gap: 70px;
+}
+
+.column-gap-54 {
+  column-gap: 54px;
+}
+
 .flex-column {
   display: flex;
   flex-direction: column;
@@ -79,6 +87,10 @@ body {
 .flex-row {
   display: flex;
   flex-direction: row;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
 }
 
 .justify-content-center {
@@ -129,4 +141,10 @@ body {
     line-height: 120%;
     letter-spacing: 0%;
   }
+}
+
+.scrollable-content {
+  flex: 1; // Занимает всё оставшееся место до низа экрана
+  min-height: 0; // Разрешает блоку не растягиваться от контента
+  overflow-y: auto; // Включает прокрутку ТОЛЬКО здесь
 }

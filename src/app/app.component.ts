@@ -9,6 +9,7 @@ import { FooterComponent } from '../footer/footer.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterOutlet } from '@angular/router';
 import { MessageComponent } from '../message/message.component';
+import { LoaderComponent } from '../loader/loader.component';
 
 @Component({
   selector: 'app-root',
@@ -16,6 +17,7 @@ import { MessageComponent } from '../message/message.component';
     MessageComponent,
     HeaderComponent,
     FooterComponent,
+    LoaderComponent,
     FormsModule,
     ReactiveFormsModule,
     RouterOutlet,
@@ -27,15 +29,12 @@ export class AppComponent {
   private localStorageService = inject(LocalStorageService);
 
   status: string = 'loading';
-  waitingTime: boolean = true;
+  counter!: number;
 
   constructor() {
     this.storagedDateLastVisit();
     this.getCountVisits();
     this.isThousandVisit();
-    setTimeout(() => {
-      this.waitingTime = false;
-    }, 1000);
   }
 
   isPrimaryColor(color: Colors): boolean {

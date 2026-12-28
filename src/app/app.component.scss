@@ -1,25 +1,3 @@
-.download-page {
-  position: fixed;
-  width: 100vw;
-  height: 100vh;
-  background: #d9d9d9;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 10;
-  .download-icon {
-    animation: spin 1.5s linear infinite;
-  }
-  @keyframes spin {
-    from {
-      transform: rotate(360deg);
-    }
-    to {
-      transform: rotate(0deg);
-    }
-  }
-}
-
 :host {
   display: flex;
   flex-direction: column;
@@ -27,5 +5,4 @@
 
 main {
   flex: 1;
-  min-height: 100vh;
 }
